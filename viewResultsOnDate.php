@@ -1,0 +1,92 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>View all results on a given day</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            background-color: #f2f2f2;
+        }
+        .container {
+            border: 2px solid #ddd;
+            border-radius: 10px;
+            padding: 20px;
+            background-color: #fff;
+            box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+        }
+        h3 {
+            text-align: center;
+            margin-top: 0;
+            color: #333;
+        }
+        form {
+            margin-top: 20px;
+        }
+        label {
+            display: block;
+            margin-bottom: 5px;
+        }
+        input[type="date"] {
+            width: 200px;
+            margin-bottom: 10px;
+            padding: 8px;
+            border: 1px solid #ccc;
+            border-radius: 4px;
+            box-sizing: border-box;
+        }
+        input[type="submit"] {
+            width: 100%;
+            padding: 10px 20px;
+            background-color: #ff69b4;   
+            color: #fff;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            transition: background-color 0.3s ease;
+        }
+        input[type="submit"]:hover {
+            background-color: #ff4f9e;   
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h3>Enter Date:</h3>
+
+        <form action="viewResultsOnDate.php" method="post">
+            <label for="Date">Date:</label>
+            <input type="date" name="Date" id="Date"><br>
+            <input type="submit" name="submit" value="Submit">
+        </form>
+        <a href="home.php" class="home-btn">Home</a>
+    </div>
+</body>
+</html>
+
+<?php
+if (isset($_POST['submit'])) {
+    // Get the date 
+    $input_date = $_POST['Date'];
+
+    // Format the date to YYYY-MM-DD
+    $formatted_date = date('Y-m-d', strtotime($input_date));
+
+    // Output the formatted date
+    echo "<p>Formatted Date: $formatted_date</p>";
+
+    $command = 'java -cp .:mysql-connector-java-5.1.40-bin.jar viewResultsOnDate.java ' . escapeshellarg($formatted_date);
+    $escaped_command = escapeshellcmd($command);
+    echo "<p>Command: $command</p>";
+    system($escaped_command);
+}
+?>
+
