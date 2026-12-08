@@ -1,7 +1,8 @@
-### Database Project
+# NFL Database Project
 
-![Database Structure](Images/DB.png)The directory with the code must be:  drwxr-xr-x MYUSERNAME www-data etc
+## Database Showcase
 
+![NFL Database User Interface](Images/DB.png)
 Here is a summary.
 
 1. cd                        // go to your home directory
