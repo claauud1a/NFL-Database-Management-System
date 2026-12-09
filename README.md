@@ -1,8 +1,25 @@
 # NFL Database Project
 
+## About
+
+An interactive NFL database that allows users to add, search,
+and view information about football teams, players, and games.
+
+My contributions included designing the database, developing
+the user interface, and connecting the website to the database.
+
+Developed as part of the Database Management Systems course
+at the University of Arkansas.
+
 ## Database Showcase
 
-![NFL Database User Interface](Images/DB.png)
+[![NFL Database User Interface](NFL.png)](https://drive.google.com/file/d/1_HFG13rmZhGPhva0hSgv_2eoE8eQ0G4V/view?usp=drive_link)
+
+*Click the image to explore the database design, SQL queries,
+application features, and query results.*
+
+## Setup Instructions
+
 Here is a summary.
 
 1. cd                        // go to your home directory
